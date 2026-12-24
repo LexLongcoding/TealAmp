@@ -8,7 +8,7 @@ jobs:
       - uses: actions/checkout@v5
       - run: |
           sudo apt-get update && sudo apt-get install -y g++-mingw-w64-x86-64-posix
-          P=x86_64-w64-mingw32; make -j4 dgl WINDOWS=true SKIP_STRIPPING=true CC=$P-gcc-posix CXX=$P-g++-posix AR=$P-ar && make -C plugin vst3 WINDOWS=true SKIP_STRIPPING=true CC=$P-gcc-posix CXX=$P-g++-posix AR=$P-ar
+          P=x86_64-w64-mingw32; make -j4 dgl WINDOWS=true SKIP_STRIPPING=true CXXFLAGS=-g1 CC=$P-gcc-posix CXX=$P-g++-posix AR=$P-ar && make -C plugin vst3 WINDOWS=true SKIP_STRIPPING=true CXXFLAGS=-g1 CC=$P-gcc-posix CXX=$P-g++-posix AR=$P-ar
       - uses: actions/upload-artifact@v4
         with: { name: dbg, path: bin }
   run:
@@ -36,6 +36,20 @@ jobs:
             echo "run $n: ${i}s $(grep "^exit" log.txt) noGL2=$(grep -c 'Failed to create NanoVG' log.txt) $(grep 'Random seed' log.txt)"
             if ! grep -q "^exit" log.txt; then
               PID=$(powershell -c "(Get-Process pluginval).Id" | tr -d '\r'); echo "HANG pid $PID"; grep -v "^Block" log.txt | tail -5
-              "$C" -p $PID -c "lm m Teal; ~*k 40; qd" 2>&1 | grep -v ModLoad | tail -330 | cut -c1-150; taskkill //F //PID $PID; sleep 2; break
+              for q in 1 2 3 4; do "$C" -pv -p $PID -c "lm m Teal; ~0k 30; ~4k 6; qd" > st.txt 2>&1
+              python - <<'PY'
+          import re,subprocess
+          t=open('st.txt',errors='replace').read(); m=re.search(r'([0-9a-f]{8}`[0-9a-f]{8}) ([0-9a-f]{8}`[0-9a-f]{8})\s+Teal ',t); b,e=(int(x.replace('`',''),16) for x in m.groups())
+          k=t[m.end():]; f=re.search(r'Call Site\s+\S+ \S+\s+Teal\+0x([0-9a-f]+)',k); L=[b+int(f[1],16)] if f else []
+          L+=[int(x.replace('`',''),16) for x in re.findall(r'[0-9a-f]{8}`[0-9a-f]{8} ([0-9a-f]{8}`[0-9a-f]{8}) ',k)]
+          import glob,os
+          F=[g for g in glob.glob('Teal.vst3/**/*.vst3',recursive=True) if os.path.isfile(g)][0]
+          h=subprocess.run(['objdump','-p',F],capture_output=True,text=True).stdout; ib=int(re.search(r'ImageBase\s+([0-9a-f]+)',h)[1],16)
+          for x in L[:14]:
+              if b<=x<e: print(hex(x-b),subprocess.run(['addr2line','-Cfipe',F,hex(x-b+ib)],capture_output=True,text=True).stdout.strip()[:600])
+          print('--')
+          PY
+              done
+              taskkill //F //PID $PID; sleep 2; break
             fi
           done
