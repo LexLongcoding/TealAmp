@@ -18,7 +18,7 @@ protected:
     String getState(const char*k) const override { return path[std::strcmp(k,"userb")==0]; }
     float getParameterValue(uint32_t i) const override { if(i==pInMeter) return std::min(4.f,p->inPk.load()); if(i==pOutMeter) return std::min(4.f,p->outPk.load()); return p->par[i]; }
     void setParameterValue(uint32_t i,float v) override { if(i<pInMeter) p->par[i]=std::min(kParams[i].max,std::max(kParams[i].min,v)); }
-    void activate() override { p->prepare(getSampleRate()); } void sampleRateChanged(double r) override { p->prepare(r); }
+    void activate() override { p->prepare(getSampleRate()); } void sampleRateChanged(double) override {}   // activate() always follows before audio runs
     void run(const float**in,float**out,uint32_t n) override { p->run(in,out,(int)n); }
     DISTRHO_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(Teal)
 };

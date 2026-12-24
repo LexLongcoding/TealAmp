@@ -17,7 +17,7 @@ struct TealProcessor{
     CabParams cabs() const { CabParams c; c.a=std::min((int)std::lround(P(pCabA)),(int)kUserCab); c.b=std::min((int)std::lround(P(pCabB)),(int)kUserCab); c.blend=P(pBlend); c.lo[0]=P(pLowCutA);c.lo[1]=P(pLowCutB);c.hi[0]=P(pHighCutA);c.hi[1]=P(pHighCutB);c.dist[0]=P(pDistA);c.dist[1]=P(pDistB);c.pan[0]=P(pPanA);c.pan[1]=P(pPanB);c.align=P(pAlign)>.5; c.userGen=userGen; return c; }
     static double dB(double x){ return std::pow(10,x/20); }
     void setUser(int s,UserIR&&u){ std::lock_guard<std::mutex> l(um); user[s]=std::move(u); userGen++; }
-    void prepare(double rate){ fs=rate; os=rate<80000?4:(rate<160000?2:1); const double f=fs*os; u1=HalfBand<8>(.04); d1=u1; u2=HalfBand<3>(.25); d2=u2;
+    void prepare(double rate){ rate=std::min(400000.,std::max(8000.,rate)); fs=rate; os=rate<80000?4:(rate<160000?2:1); const double f=fs*os; u1=HalfBand<8>(.04); d1=u1; u2=HalfBand<3>(.25); d2=u2;
         for(int i=0;i<6;i++) (void)tubeTable(i); cur=target(); act=0; xf=1; amp[0].setVoice((int)std::lround(P(pVoice)),f); amp[0].knobs(cur); gate.rate(f);
         ig=dB(P(pInTrim)); og=dB(P(pOutTrim)); wet=P(pBypass)>.5?0:1; std::lock_guard<std::mutex> l(um); cb.rate(fs); cp=cabs(); cb.build(cp,user); cv.rate(fs,cb.taps); cv.load(cb,true); }
     inline double core(double x){ const double k=gate.tick(x,gKnob);

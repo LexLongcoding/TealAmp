@@ -15,13 +15,15 @@ struct UserIR{ std::vector<float> x; double rate=48000; bool ok=false; };       
 
 struct CabBuilder{ double fs=48000; int taps=2048; float raw[2][kMaxTaps]; int have[2]={-9,-9}; int gen=-1; int lag=0; double sign=1; int lagA=-9,lagB=-9,lagGen=-1;
     float L[kMaxTaps],R[kMaxTaps]; bool stereo=false;
-    void rate(double f){ fs=f; taps=std::min<int>(kMaxTaps,((int)(kCabLen*f/48000)+15)&~15); have[0]=have[1]=-9; lagA=-9; }
+    void rate(double f){ fs=std::min(400000.,std::max(8000.,f)); taps=std::min<int>(kMaxTaps,((int)(kCabLen*f/48000)+15)&~15); have[0]=have[1]=-9; lagA=-9; }
     static double sinc(double x){ return std::fabs(x)<1e-9?1:std::sin(M_PI*x)/(M_PI*x); }
     void fetch(int s,int idx,const UserIR&u){
         const bool us=idx>=kUserCab; if(us&&!u.ok){ std::memset(raw[s],0,sizeof raw[s]); raw[s][0]=1; have[s]=idx; return; }   // no file yet: straight through
         const double sr=us?u.rate:48000; const int n=us?(int)u.x.size():(int)kCabLen; const float sc=us?1:kCabs[idx].scale; auto at=[&](int i)->double{ return i<0||i>=n?0:us?u.x[i]:kCabData[idx][i]*sc; };
         const double r=sr/fs, bw=std::min(1.,1/r); if(std::fabs(r-1)<1e-9){ for(int i=0;i<taps;i++) raw[s][i]=(float)at(i); }
-        else for(int i=0;i<taps;i++){ const double p=i*r; const int c=(int)std::floor(p),hw=(int)(12/bw); double v=0; for(int k=c-hw+1;k<=c+hw;k++){ const double d=p-k,w=.5+.5*std::cos(M_PI*d/hw); v+=at(k)*sinc(d*bw)*bw*w; } raw[s][i]=(float)(v*r); }
+        else { // windowed sinc from a small phase table: this can run on the audio thread, so it has to be quick
+            enum{PH=128,MW=120}; const int hw=std::min((int)MW,(int)(12/bw)),W=2*hw; static thread_local float tb[(PH+1)*2*MW]; for(int q=0;q<=PH;q++) for(int j=0;j<W;j++){ const double d=(double)q/PH+hw-1-j; tb[q*W+j]=(float)(sinc(d*bw)*bw*(.5+.5*std::cos(M_PI*d/hw))*r); }
+            for(int i=0;i<taps;i++){ const double p=i*r; const int c=(int)p; const double q=(p-c)*PH; const int qi=(int)q; const float f=(float)(q-qi),*t0=tb+qi*W,*t1=t0+W; double v=0; if(c-hw+1<n) for(int j=0;j<W;j++) v+=at(c-hw+1+j)*(t0[j]+f*(t1[j]-t0[j])); raw[s][i]=(float)v; } }
         for(int i=0;i<128;i++) raw[s][taps-1-i]*=i/128.f; have[s]=idx; }
     void shape(const float*in,double*o,double lo,double hi,double dist){ Biquad h,h2,l,ps,air; const double a=dist/10; if(lo>0){ h.hp(lo,fs,.5412); h2.hp(lo,fs,1.3066); } if(hi>0) l.lp(std::min(hi,fs*.45),fs); ps.loshelf(180,-5*a,fs); air.hishelf(5000,-4*a,fs);
         for(int i=0;i<taps;i++){ double v=in[i]; if(lo>0) v=h2.tick(h.tick(v)); if(hi>0) v=l.tick(v); o[i]=a>0?air.tick(ps.tick(v)):v; }
