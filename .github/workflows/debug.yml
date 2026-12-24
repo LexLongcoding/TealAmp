@@ -26,14 +26,16 @@ jobs:
           gh release download -R pal1000/mesa-dist-win -p 'mesa3d-*-release-mingw.7z' || gh release download -R pal1000/mesa-dist-win -p 'mesa3d-*-release-msvc.7z'
           7z x -y mesa3d-*.7z -omesa >/dev/null; cp mesa/x64/*.dll . ; ls *.dll
       - name: pluginval
-        timeout-minutes: 8
+        timeout-minutes: 12
         run: |
           curl -sSfLO "https://github.com/Tracktion/pluginval/releases/latest/download/pluginval_Windows.zip"; 7z x -y pluginval_Windows.zip >/dev/null
-          (./pluginval.exe --strictness-level 8 --verbose --timeout-ms 90000 --validate-in-process --validate "$(cygpath -w "$PWD/Teal.vst3")" > log.txt 2>&1; echo "exit $?" >> log.txt) &
-          for i in $(seq 50); do sleep 1; grep -q "^exit" log.txt && break; done
-          if ! grep -q "^exit" log.txt; then
-            C="/c/Program Files (x86)/Windows Kits/10/Debuggers/x64/cdb.exe"; ls "$C"
-            PID=$(powershell -c "(Get-Process pluginval).Id"); echo "pid $PID"
-            "$C" -p $PID -c "lm m Teal; ~*k 40; qd" 2>&1 | tail -400 | cut -c1-160
-          fi
-          grep -vE "^(Block|Parameter)" log.txt | tail -60 | cut -c1-200
+          C="/c/Program Files (x86)/Windows Kits/10/Debuggers/x64/cdb.exe"
+          for n in $(seq 14); do
+            rm -f log.txt; (./pluginval.exe --strictness-level 8 --verbose --timeout-ms 90000 --validate-in-process --validate "$(cygpath -w "$PWD/Teal.vst3")" > log.txt 2>&1; echo "exit $?" >> log.txt) &
+            for i in $(seq 45); do sleep 1; grep -q "^exit" log.txt && break; done
+            echo "run $n: ${i}s $(grep "^exit" log.txt) noGL2=$(grep -c 'Failed to create NanoVG' log.txt) $(grep 'Random seed' log.txt)"
+            if ! grep -q "^exit" log.txt; then
+              PID=$(powershell -c "(Get-Process pluginval).Id" | tr -d '\r'); echo "HANG pid $PID"; grep -v "^Block" log.txt | tail -5
+              "$C" -p $PID -c "lm m Teal; ~*k 40; qd" 2>&1 | grep -v ModLoad | tail -330 | cut -c1-150; taskkill //F //PID $PID; sleep 2; break
+            fi
+          done
