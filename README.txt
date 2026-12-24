@@ -12,6 +12,7 @@ PLAY
   In a DAW:    put Teal on an audio track, choose your guitar input, turn on input monitoring.
   Standalone:  SETUP picks the devices, then press CLICK TO GO LIVE (it always starts off).
   Teal is the amp AND the cab: turn off any other amp or cab simulator on the track.
+  Pedal plugins go before Teal; delay and reverb go after it.
   Click the preset name to browse. LOAD WAV puts your own impulse response in a cab.
 
 The manual has everything else. Credits and licenses are in the licenses folder.

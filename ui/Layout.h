@@ -2,8 +2,9 @@
 #pragma once
 #include "../dsp/Params.h"
 struct KnobPos{int id;float x,y,r;};
-static const KnobPos kKnobs[]={{pGain,401,248,32},{pBass,493,248,28},{pMid,585,248,28},{pTreble,677,248,28},{pPresence,769,248,28},{pDepth,861,248,28},{pGate,974,248,28},{pMaster,1064,248,32},{pDrive,178,611,30},{pInTrim,140,756,19},{pOutTrim,216,756,19},{pLowCutA,323,573,18},{pHighCutA,389,573,18},{pDistA,455,573,18},{pPanA,521,573,18},{pLowCutB,761,573,18},{pHighCutB,827,573,18},{pDistB,893,573,18},{pPanB,959,573,18},{pBlend,640,510,30},{pTrem,1064,516,19},{pRate,1140,516,19},{pChorus,1064,611,19},{pRepeats,1140,611,19},{pDelay,1064,706,19},{pTime,1140,706,19},{pReverb,1064,801,19},{pSize,1140,801,19}};
-enum{bNone=-1,bPRESET,bPREV,bNEXT,bSAVE,bSETUP,bVOICE0,bVOICE1,bVOICE2,bVOICE3,bVOICE4,bVOICE5,bPOWER,bPEDALSW,bPEDAL0,bPEDAL1,bPEDAL2,bLOADA,bCABA,bLOADB,bCABB,bALIGN,bCount};
+static const KnobPos kKnobs[]={{pGain,401,248,32},{pBass,493,248,28},{pMid,585,248,28},{pTreble,677,248,28},{pPresence,769,248,28},{pDepth,861,248,28},{pGate,974,248,28},{pMaster,1064,248,32},{pLowCutA,156,576,24},{pHighCutA,253,576,24},{pDistA,350,576,24},{pPanA,447,576,24},{pLowCutB,832,576,24},{pHighCutB,929,576,24},{pDistB,1026,576,24},{pPanB,1123,576,24},{pBlend,640,512,36},{pInTrim,1036,742,26},{pOutTrim,1128,742,26}};
+enum{bNone=-1,bPRESET,bPREV,bNEXT,bSAVE,bSETUP,bVOICE0,bVOICE1,bVOICE2,bVOICE3,bVOICE4,bVOICE5,bPOWER,bLOADA,bCABA,bLOADB,bCABB,bALIGN,bCount};
 struct BtnPos{float x,y,w,h;};
-static const BtnPos kBtns[bCount]={{720,74,250,84},{672,74,46,84},{972,74,46,84},{1032,80,112,32},{1032,118,112,32},{124,216,99,31},{230,216,99,31},{124,253,99,31},{230,253,99,31},{124,290,99,31},{230,290,99,31},{1112,218,54,90},{105,488,146,31},{105,525,47,31},{154.5,525,47,31},{204,525,47,31},{460,456,100,30},{290,491,262,34},{898,456,100,30},{728,491,262,34},{586,594,108,30}};
-static const float kGraph[4]={276,662,728,218};
+static const BtnPos kBtns[bCount]={{720,74,250,84},{672,74,46,84},{972,74,46,84},{1032,80,112,32},{1032,118,112,32},{124,216,99,31},{230,216,99,31},{124,253,99,31},{230,253,99,31},{124,290,99,31},{230,290,99,31},{1112,218,54,90},{404,456,102,30},{106,491,392,34},{1080,456,102,30},{782,491,392,34},{580,602,120,32}};
+static const float kGraph[4]={92,662,870,218};
+static const float kMeter[2]={996,826};

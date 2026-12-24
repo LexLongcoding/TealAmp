@@ -1,6 +1,6 @@
 # Teal
 
-A guitar amp and cab simulator that goes from clean to death metal: six amp voices, two blended speaker cabs with an impulse response loader, a pedal and effects. VST3 plugin and standalone app.
+A guitar amp and cab simulator that goes from clean to death metal: six amp voices and two blended speaker cabs with an impulse response loader. VST3 plugin and standalone app.
 
 ![Teal](docs/img/main.jpg)
 
@@ -12,10 +12,9 @@ The **[User Manual (PDF)](docs/Teal-User-Manual.pdf)** covers installation, ever
 ## Features
 
 - **Six voices:** Clean, Chime, Crunch, Lead, Doom and Death, with gain, a passive tone stack, presence, depth, master and a noise gate
-- **Three pedals** with an on/off switch: Tight overdrive, Fuzz and Saw
 - **139 cabs** (69 guitar, 70 bass) by Darwin's Cat. Blend two, align them in time, and set cuts, distance and pan for each while the response curve follows
 - **Load your own WAV** impulse responses into either cab
-- **Tremolo, chorus, stereo delay and reverb**
+- **Just the amp and cabs:** made to sit between your own pedal and effect plugins, such as [Big Puff](https://github.com/LexLongcoding/BigPuff)
 - **77 presets**, from jazz, country and surf to doom, djent and black metal, plus three for bass. Your own presets are shared between plugin and standalone
 - Resizable panel, zero reported latency, 4x oversampling
 
@@ -40,6 +39,5 @@ Builds and releases are made by GitHub Actions, which also runs [pluginval](http
 - Impulse responses: IR: Darwin's Cat, [darwinscat.com](https://darwinscat.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Shortened to 43 ms and leveled for Teal.
 - Fonts: Shrikhand and Fira Sans, SIL Open Font License.
 - Software: [DPF](https://github.com/DISTRHO/DPF) and pugl (ISC), NanoVG (zlib), [miniaudio](https://miniaud.io) (public domain or MIT-0).
-- The Fuzz pedal is the Ram's Head circuit from [Big Puff](https://github.com/LexLongcoding/BigPuff), with component values from Kit Rae's traces at [bigmuffpage.com](https://www.bigmuffpage.com).
 
 Teal is an independent project, not affiliated with or endorsed by any amplifier, pedal or speaker maker.

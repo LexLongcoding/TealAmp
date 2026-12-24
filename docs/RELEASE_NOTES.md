@@ -1,9 +1,8 @@
 **Teal 1.0.0** is the first release: a guitar amp and cab simulator that goes from clean to death metal.
 
 - Six amp voices: Clean, Chime, Crunch, Lead, Doom, Death
-- Three pedals with an on/off switch: Tight, Fuzz, Saw
 - Two blended cabs from a library of 139, or your own WAV impulse responses
-- Tremolo, chorus, delay and reverb
+- No built-in pedals or effects: put your own plugins before and after it
 - 77 presets for guitar and bass, plus your own
 - VST3 plugin and standalone app
 

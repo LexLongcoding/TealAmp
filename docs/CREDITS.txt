@@ -12,7 +12,4 @@ Fonts (SIL Open Font License 1.1)
 Software
   DPF (ISC), pugl (ISC), NanoVG (zlib), miniaudio (public domain or MIT-0)
 
-Fuzz pedal
-  Ram's Head circuit from Big Puff, with component values from Kit Rae's traces at bigmuffpage.com
-
 Teal is an independent project. It is not affiliated with or endorsed by any amplifier, pedal or speaker maker.
