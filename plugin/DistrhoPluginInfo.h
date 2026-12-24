@@ -1,0 +1,19 @@
+#pragma once
+#define DISTRHO_PLUGIN_BRAND   "LexLongcoding"
+#define DISTRHO_PLUGIN_NAME    "Teal"
+#define DISTRHO_PLUGIN_URI     "https://github.com/LexLongcoding/TealAmp"
+#define DISTRHO_PLUGIN_CLAP_ID "lexlongcoding.teal"
+#define DISTRHO_PLUGIN_BRAND_ID  LexL
+#define DISTRHO_PLUGIN_UNIQUE_ID Teal
+#define DISTRHO_PLUGIN_HAS_UI        1
+#define DISTRHO_PLUGIN_IS_RT_SAFE    1
+#define DISTRHO_PLUGIN_NUM_INPUTS    2
+#define DISTRHO_PLUGIN_NUM_OUTPUTS   2
+#define DISTRHO_PLUGIN_WANT_STATE    1
+#define DISTRHO_PLUGIN_WANT_FULL_STATE 1
+#define DISTRHO_UI_FILE_BROWSER      1
+#define DISTRHO_UI_USER_RESIZABLE    1
+#define DISTRHO_UI_USE_NANOVG        1
+#define DISTRHO_UI_DEFAULT_WIDTH     1040
+#define DISTRHO_UI_DEFAULT_HEIGHT    780
+#define DISTRHO_PLUGIN_VST3_CATEGORIES "Fx|Distortion|Guitar"

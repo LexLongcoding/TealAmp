@@ -1,0 +1,18 @@
+TEAL: THIRD-PARTY MATERIAL
+
+Impulse responses
+  IR: Darwin's Cat, darwinscat.com
+  Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)
+  https://creativecommons.org/licenses/by/4.0/
+  Changes: shortened to 43 ms, converted to 16-bit and leveled to equal loudness.
+
+Fonts (SIL Open Font License 1.1)
+  Shrikhand (logo) and Fira Sans (interface). License texts are in this folder.
+
+Software
+  DPF (ISC), pugl (ISC), NanoVG (zlib), miniaudio (public domain or MIT-0)
+
+Fuzz pedal
+  Ram's Head circuit from Big Puff, with component values from Kit Rae's traces at bigmuffpage.com
+
+Teal is an independent project. It is not affiliated with or endorsed by any amplifier, pedal or speaker maker.
