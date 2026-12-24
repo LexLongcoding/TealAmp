@@ -1,6 +1,7 @@
 // Teal front panel. Artwork comes from assets/panel.png (ui/gen_ui.py); everything that moves is drawn here.
 #pragma once
 #include "NanoVG.hpp"
+#include "OpenGL-include.hpp"
 #include "Layout.h"
 #include "Assets.h"
 #include "Wav.h"
@@ -56,7 +57,9 @@ struct TealUI{
     static float center(int id){ return id==pPanA||id==pPanB||id==pInTrim||id==pOutTrim||id==pBlend?.5f:0; }
     void updateCurve(){ CabParams c; c.a=std::lround(v[pCabA]);c.b=std::lround(v[pCabB]);c.blend=v[pBlend];c.lo[0]=v[pLowCutA];c.lo[1]=v[pLowCutB];c.hi[0]=v[pHighCutA];c.hi[1]=v[pHighCutB];c.dist[0]=v[pDistA];c.dist[1]=v[pDistB];c.align=v[pAlign]>.5f;c.userGen=ugen; if(curveOk&&c==shown) return; shown=c; curveOk=true; cb->build(c,uir); double t[180],mxv=-200; for(int i=0;i<180;i++){ const double f=40*std::pow(300.,i/179.),w=2*M_PI*f/48000,k=2*std::cos(w); double a=0,b=0; for(int n=0;n<cb->taps;n++){ const double q=cb->L[n]+k*a-b; b=a; a=q; } t[i]=10*std::log10(a*a+b*b-k*a*b+1e-12); } for(int i=0;i<180;i++){ double s=0,ww=0; for(int j=-3;j<=3;j++) if(i+j>=0&&i+j<180){ s+=t[i+j]; ww++; } curve[i]=(float)(s/ww); mxv=std::max(mxv,s/ww); } for(float&z:curve) z=(float)(z-mxv); }
     // ------------------------------------------------ drawing
-    void draw(G&g,float W,float H,double t){ now=t; if(!ready){ g.createFontFromMemory("fira",kFontTtf,sizeof kFontTtf,false); panel=g.createImageFromMemory(kPanelPng,sizeof kPanelPng,0); ready=true; }
+    // Without OpenGL 2 (some virtual machines and remote desktops) NanoVG has no context: show a plain notice instead.
+    void noGl(float W,float H){ glClearColor(.14f,.1f,.3f,1); glClear(GL_COLOR_BUFFER_BIT); glMatrixMode(GL_PROJECTION); glLoadIdentity(); glOrtho(0,W,0,H,-1,1); glMatrixMode(GL_MODELVIEW); glLoadIdentity(); glColor3f(1,1,1); glPixelStorei(GL_UNPACK_ALIGNMENT,1); glRasterPos2f(std::max(0.f,(W-kNoGlW)/2),(H-kNoGlH)/2); glBitmap(kNoGlW,kNoGlH,0,0,0,0,kNoGl); }
+    void draw(G&g,float W,float H,double t){ now=t; if(!g.getContext()){ noGl(W,H); return; } if(!ready){ g.createFontFromMemory("fira",kFontTtf,sizeof kFontTtf,false); panel=g.createImageFromMemory(kPanelPng,sizeof kPanelPng,0); ready=true; }
         sc=std::min(W/1280,H/960); ox=(W-1280*sc)/2; oy=(H-960*sc)/2; fill(g,0,0,W,H,0,DARK); g.save(); g.translate(ox,oy); g.scale(sc,sc);
         g.beginPath(); g.rect(0,0,1280,960); g.fillPaint(g.imagePattern(0,0,1280,960,0,panel,1)); g.fill(); mainPage(g); if(page!=MAIN) overlay(g); g.restore(); }
     void button(G&g,const BtnPos&b,const std::string&s,bool on,bool h,float sz=14){ fill(g,b.x,b.y,b.w,b.h,6,on?TEAL:h?Color(78,54,160):DEEP); text(g,b.x+b.w/2,b.y+b.h/2+1,s,sz,on?INK:WHITE,NanoVG::ALIGN_CENTER,.5f); }
