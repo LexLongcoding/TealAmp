@@ -25,7 +25,7 @@ jobs:
           D="Teal-Windows"; mkdir -p "$D/licenses"
           cp -R bin/Teal.vst3 "$D/"; for f in bin/TealStandalone bin/TealStandalone.exe; do [ -f "$f" ] && cp "$f" "$D/"; done
           cp README.txt docs/Teal-User-Manual.pdf "$D/"
-          cp dpf/LICENSE "$D/licenses/DPF.txt"; cp third_party/LICENSE "$D/licenses/miniaudio.txt"; cp dpf/dgl/src/pugl-upstream/COPYING "$D/licenses/pugl.txt"; cp docs/CREDITS.txt assets/*OFL.txt "$D/licenses/"; cp dpf/dgl/src/nanovg/LICENSE.txt "$D/licenses/NanoVG.txt"
+          cp LICENSE "$D/LICENSE.txt"; cp dpf/LICENSE "$D/licenses/DPF.txt"; cp third_party/LICENSE "$D/licenses/miniaudio.txt"; cp dpf/dgl/src/pugl-upstream/COPYING "$D/licenses/pugl.txt"; cp docs/CREDITS.txt assets/*OFL.txt "$D/licenses/"; cp dpf/dgl/src/nanovg/LICENSE.txt "$D/licenses/NanoVG.txt"
           zip -qry "$D.zip" "$D"; unzip -l "$D.zip"
       - uses: actions/upload-artifact@v4
         with: { name: "Teal-Windows", path: "Teal-Windows.zip" }
@@ -70,7 +70,7 @@ jobs:
           D="Teal-Linux"; mkdir -p "$D/licenses"
           cp -R bin/Teal.vst3 "$D/"; for f in bin/TealStandalone bin/TealStandalone.exe; do [ -f "$f" ] && cp "$f" "$D/"; done
           cp README.txt docs/Teal-User-Manual.pdf "$D/"
-          cp dpf/LICENSE "$D/licenses/DPF.txt"; cp third_party/LICENSE "$D/licenses/miniaudio.txt"; cp dpf/dgl/src/pugl-upstream/COPYING "$D/licenses/pugl.txt"; cp docs/CREDITS.txt assets/*OFL.txt "$D/licenses/"; cp dpf/dgl/src/nanovg/LICENSE.txt "$D/licenses/NanoVG.txt"
+          cp LICENSE "$D/LICENSE.txt"; cp dpf/LICENSE "$D/licenses/DPF.txt"; cp third_party/LICENSE "$D/licenses/miniaudio.txt"; cp dpf/dgl/src/pugl-upstream/COPYING "$D/licenses/pugl.txt"; cp docs/CREDITS.txt assets/*OFL.txt "$D/licenses/"; cp dpf/dgl/src/nanovg/LICENSE.txt "$D/licenses/NanoVG.txt"
           zip -qry "$D.zip" "$D"; unzip -l "$D.zip"
       - uses: actions/upload-artifact@v4
         with: { name: "Teal-Linux", path: "Teal-Linux.zip" }
@@ -117,7 +117,7 @@ jobs:
           D="Teal-macOS"; mkdir -p "$D/licenses"
           cp -R bin/Teal.vst3 "$D/"; for f in bin/TealStandalone bin/TealStandalone.exe; do [ -f "$f" ] && cp "$f" "$D/"; done
           cp README.txt docs/Teal-User-Manual.pdf "$D/"
-          cp dpf/LICENSE "$D/licenses/DPF.txt"; cp third_party/LICENSE "$D/licenses/miniaudio.txt"; cp dpf/dgl/src/pugl-upstream/COPYING "$D/licenses/pugl.txt"; cp docs/CREDITS.txt assets/*OFL.txt "$D/licenses/"; cp dpf/dgl/src/nanovg/LICENSE.txt "$D/licenses/NanoVG.txt"
+          cp LICENSE "$D/LICENSE.txt"; cp dpf/LICENSE "$D/licenses/DPF.txt"; cp third_party/LICENSE "$D/licenses/miniaudio.txt"; cp dpf/dgl/src/pugl-upstream/COPYING "$D/licenses/pugl.txt"; cp docs/CREDITS.txt assets/*OFL.txt "$D/licenses/"; cp dpf/dgl/src/nanovg/LICENSE.txt "$D/licenses/NanoVG.txt"
           zip -qry "$D.zip" "$D"; unzip -l "$D.zip"
       - uses: actions/upload-artifact@v4
         with: { name: "Teal-macOS", path: "Teal-macOS.zip" }

@@ -34,6 +34,10 @@ Results go to `bin/`. The panel artwork comes from `ui/gen_ui.py` and `ui/embed.
 
 Builds and releases are made by GitHub Actions, which also runs [pluginval](https://github.com/Tracktion/pluginval) on all three systems. To publish a new release, bump the number in `VERSION`, update `docs/RELEASE_NOTES.md` and push to `main`.
 
+## License
+
+The Teal source code is under the [MIT license](LICENSE). These parts keep their own terms: the cab impulse responses (CC BY 4.0, credit Darwin's Cat), the fonts (SIL Open Font License) and the libraries in `dpf/` and `third_party/`.
+
 ## Credits
 
 - Impulse responses: IR: Darwin's Cat, [darwinscat.com](https://darwinscat.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Shortened to 43 ms and leveled for Teal.
